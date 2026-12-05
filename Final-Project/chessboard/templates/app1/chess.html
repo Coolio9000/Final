@@ -1,0 +1,183 @@
+<html>
+    <head>
+        {% load static %}
+        <title>Ryan Franklin HTML Chess Board</title>
+        {% include "bootstrap.html" %}
+        <link rel="stylesheet" href="{% static 'chess.css' %}" />
+    </head>
+
+    <body onload="render_chessboard()">
+        {% include "navigation.html" %}
+
+        <h1>CSCI 565: Midterm Project by Ryan Franklin</h1>
+
+        <div id="chessboard">
+            <table>
+                {% for row in board %}
+                <tr>
+                    <th>{{ forloop.revcounter }}</th>
+
+                    {% for square in row %}
+                    <td id="{% cycle 'a' 'b' 'c' 'd' 'e' 'f' 'g' 'h' %}{{ forloop.parentloop.revcounter }}">
+                        {{ square.piece|safe }}
+                    </td>
+                    {% endfor %}
+                </tr>
+                {% endfor %}
+
+                <tr>
+                    <th></th>
+                    <th>a</th>
+                    <th>b</th>
+                    <th>c</th>
+                    <th>d</th>
+                    <th>e</th>
+                    <th>f</th>
+                    <th>g</th>
+                    <th>h</th>
+                </tr>
+            </table>
+        </div>
+
+
+        <form class="move_form" method="POST" action="/">
+            {% csrf_token %}
+
+            <label for="src">Source:</label>
+            <input type="text" id="src" name="source" class="form-control d-inline-block" placeholder="e2" maxlength="2" required>
+
+            <label for="dst">Destination:</label>
+            <input type="text" id="dst" name="destination" class="form-control d-inline-block" placeholder="e4" maxlength="2" required>
+
+            <button type="submit" class="btn btn-primary">Move</button>
+
+           
+            <button type="submit" class="btn btn-secondary" name="reset" value="1" formnovalidate>Reset</button>
+
+        </form>
+
+        {% if move_message %}
+            <p>{{ move_message }}</p>
+        {% endif %}
+
+        <!--<table>
+            Row 8
+            <tr>
+                <th>8</th>
+                <td>&#9820</td>
+                <td>&#9822</td>
+                <td>&#9821</td>
+                <td>&#9819</td>
+                <td>&#9818</td>
+                <td>&#9821</td>
+                <td>&#9822</td>
+                <td>&#9820</td>
+            </tr>
+
+            Row 7
+            <tr>
+                <th>7</th>
+                <td>&#9823</td>
+                <td>&#9823</td>
+                <td>&#9823</td>
+                <td>&#9823</td>
+                <td>&#9823</td>
+                <td>&#9823</td>
+                <td>&#9823</td>
+                <td>&#9823</td>
+            </tr>
+
+            Row 6
+            <tr>
+                <th>6</th>
+                <td>&nbsp</td>
+                <td>&nbsp</td>
+                <td>&nbsp</td>
+                <td>&nbsp</td>
+                <td>&nbsp</td>
+                <td>&nbsp</td>
+                <td>&nbsp</td>
+                <td></td>
+            </tr>
+
+            Row 5
+            <tr>
+                <th>5</th>
+                <td>&nbsp</td>
+                <td>&nbsp</td>
+                <td>&nbsp</td>
+                <td>&nbsp</td>
+                <td>&nbsp</td>
+                <td>&nbsp</td>
+                <td>&nbsp</td>
+                <td></td>
+            </tr>
+
+            Row 4
+            <tr>
+                <th>4</th>
+                <td>&nbsp</td>
+                <td>&nbsp</td>
+                <td>&nbsp</td>
+                <td>&nbsp</td>
+                <td>&nbsp</td>
+                <td>&nbsp</td>
+                <td>&nbsp</td>
+                <td></td>
+            </tr>
+
+            Row 3
+            <tr>
+                <th>3</th>
+                <td>&nbsp</td>
+                <td>&nbsp</td>
+                <td>&nbsp</td>
+                <td>&nbsp</td>
+                <td>&nbsp</td>
+                <td>&nbsp</td>
+                <td>&nbsp</td>
+                <td></td>
+            </tr>
+
+            Row 2
+            <tr>
+                <th>2</th>
+                <td>&#9817</td>
+                <td>&#9817</td>
+                <td>&#9817</td>
+                <td>&#9817</td>
+                <td>&#9817</td>
+                <td>&#9817</td>
+                <td>&#9817</td>
+                <td>&#9817</td>
+            </tr>
+
+            Row 1
+            <tr>
+                <th>1</th>
+                <td>&#9814</td>
+                <td>&#9816</td>
+                <td>&#9815</td>
+                <td>&#9813</td>
+                <td>&#9812</td>
+                <td>&#9815</td>
+                <td>&#9816</td>
+                <td>&#9814</td>
+            </tr>
+
+            Column labels
+            <tr>
+                <th></th>
+                <th>a</th>
+                <th>b</th>
+                <th>c</th>
+                <th>d</th>
+                <th>e</th>
+                <th>f</th>
+                <th>g</th>
+                <th>h</th>
+            </tr>
+        </table>-->
+
+    </body>
+</html>

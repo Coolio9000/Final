@@ -1,0 +1,4 @@
+# Docker commands
+docker build -t us-west1-docker.pkg.dev/csci565-511623/chess/chess_latest .
+docker run -it -p 80:80 us-west1-docker.pkg.dev/csci565-511623/chess/chess_latest
+docker push us-west1-docker.pkg.dev/csci565-511623/chess/chess_latest

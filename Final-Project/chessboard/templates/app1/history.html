@@ -1,0 +1,33 @@
+<html>
+    <head>
+        {% load static %}
+        <title>Ryan Frankin HTML Chess Board</title>
+        {% include "bootstrap.html" %}
+        <link rel="stylesheet" href="{% static 'chess.css' %}" />
+
+    </head>
+
+    <body>
+        {% include "navigation.html" %}
+
+        <h1>CSCI 565: Midterm Project by Ryan Franklin</h1>
+
+<h2>About Chess</h2>
+
+        <p>
+            Chess is a two-player board game played on a checkered board with 64 
+            squares arranged in an 8×8 grid. Each player begins with 16 pieces: one king, 
+            one queen, two rooks, two knights, two bishops, and eight pawns. The objective 
+            is to checkmate the opponent's king by attacking it in a way so that it has no 
+            possible way to avoid being captured while protecting your own king.
+        </p>
+
+        <p>
+            Chess is believed to have originated in India around the 6th century AD, where it 
+            was known as "chaturanga." The game spread to Persia, where it became known as 
+            "shatranj," and then to the Islamic world and Europe. Over time, the rules of chess 
+            evolved into the version of the game we know today, with standardized piece movements 
+            the introduction of castling, pawn promotion, and en passant captures.
+        </p>
+
+</html>

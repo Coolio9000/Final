@@ -1,0 +1,30 @@
+<html>
+    <head>
+        {% load static %}
+        <title>Ryan Frankin HTML Chess Board</title>
+        {% include "bootstrap.html" %}
+        <link rel="stylesheet" href="{% static 'chess.css' %}" />
+
+    </head>
+
+    <body>
+        {% include "navigation.html" %}
+
+        <h1>CSCI 565: Midterm Project by Ryan Franklin</h1>
+
+        <h2>About Me</h2>
+
+        <h3>Ryan Franklin</h3>
+
+        <p>
+            I am from Novato, CA and I am currently a student at CSU Chico studying Computer Science and I 
+            am in my junior year. I enjoy playing video games with my friends, fishing, and 3d printing 
+            random things I find on the internet or sometimes little things that I design myself mainly to 
+            fix stuff that breaks. My goal is to graduate with my degree after my senior year and just be able 
+            to find a job.
+        </p>
+
+        <img src="{%static 'Picture_of_me.jpg' %}"/>
+
+    </body>
+</html>

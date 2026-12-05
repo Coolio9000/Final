@@ -1,0 +1,57 @@
+<html>
+    <head>
+        {% load static %}
+        <title>Ryan Frankin HTML Chess Board</title>
+        {% include "bootstrap.html" %}
+        <link rel="stylesheet" href="{% static 'chess.css' %}" />
+
+    </head>
+
+    <body>
+        {% include "navigation.html" %}
+
+        <h1>CSCI 565: Midterm Project by Ryan Franklin</h1>
+
+        <h2>Chess Pieces</h2>
+
+        <ul>
+            <li>
+                <strong>King:</strong> The king can move one square in any direction.
+            </li>
+            <li>
+                <strong>Queen:</strong> The queen can move any number of squares along a row, 
+                column, or diagonal.
+            </li>
+            <li>
+                <strong>Rook:</strong> The rook can move any number of squares along a row 
+                or column. Additionally, the rook is involved in a special move called castling, 
+                where the king and rook can move simultaneously under certain conditions.
+            </li>
+            <li>
+                <strong>Bishop:</strong> The bishop can move any number of squares diagonally.
+            </li>
+            <li>
+                <strong>Knight:</strong> The knight moves to any of the closest squares that 
+                are not on the same row, column, or diagonal. (This can be thought of as 
+                moving in a L shapped pattern, such as moving two squares horizontally and 
+                one square vertically, or moving one square horizontally and two squares 
+                vertically.)
+            </li>
+            <li>
+                <strong>Pawn:</strong> The pawn can move forward one square, or on its first move 
+                it can move forward two squares along the same column provided both squares are 
+                unoccupied. Pawns cannot move backward. Pawns are the only pieces that capture 
+                differently from how they move. A pawn captures an opponent's piece by moving to 
+                the square diagonally in front of it on an adjacent column, but cannot move to that 
+                square if it is vacant. The pawn can also take a pawn adjacent to it using a move 
+                called en passant if that pawn had just moved two squares. This pawn would move 
+                diagonally and be placed where the opposing pawn would have been if it had moved 
+                only one square. Additionally, if a pawn reaches the opposite side of the board, 
+                it is promoted to another piece of the players choice (queen, rook, bishop, or 
+                knight).
+            </li>
+        </ul>
+
+
+    </body>
+</html>
