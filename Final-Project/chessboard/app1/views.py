@@ -152,3 +152,19 @@ def edit_adventure(request, adventure_id):
         "adventure_form": adventure_form,
         "adventure": adventure
     })
+
+
+@login_required(login_url="/login/")
+def delete_adventure(request, adventure_id):
+    adventure = Adventure.objects.get(
+        id=adventure_id,
+        user=request.user
+    )
+
+    if request.method == "POST":
+        adventure.delete()
+        return redirect("/")
+
+    return render(request, "app1/delete_adventure.html", {
+        "adventure": adventure
+    })
