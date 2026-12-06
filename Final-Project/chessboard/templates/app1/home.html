@@ -33,7 +33,11 @@
             <div class="col-md-6 mb-3">
                 <div class="card">
                     <div class="card-body">
-                        <h5 class="card-title">{{ adventure.name }}</h5>
+                        <h5 class="card-title">
+                            <a href="/adventures/{{ adventure.id }}/">
+                                {{ adventure.name }}
+                            </a>
+                        </h5>
                         <p class="card-text">
                             <strong>Destination:</strong> {{ adventure.destination }}<br>
                             <strong>Date:</strong> {{ adventure.date }}<br>
@@ -58,7 +62,11 @@
             <div class="col-md-6 mb-3">
                 <div class="card">
                     <div class="card-body">
-                        <h5 class="card-title">{{ adventure.name }}</h5>
+                        <h5 class="card-title">
+                            <a href="/adventures/{{ adventure.id }}/">
+                                {{ adventure.name }}
+                            </a>
+                        </h5>
                         <p class="card-text">
                             <strong>Destination:</strong> {{ adventure.destination }}<br>
                             <strong>Date:</strong> {{ adventure.date }}<br>

@@ -117,3 +117,38 @@ def user_logout(request):
 
 def explore(request):
     return render(request, "app1/about.html")
+
+
+@login_required(login_url="/login/")
+def adventure_detail(request, adventure_id):
+    adventure = Adventure.objects.get(
+        id=adventure_id,
+        user=request.user
+    )
+
+    return render(request, "app1/adventure_detail.html", {
+        "adventure": adventure
+    })
+
+
+@login_required(login_url="/login/")
+def edit_adventure(request, adventure_id):
+    adventure = Adventure.objects.get(
+        id=adventure_id,
+        user=request.user
+    )
+
+    if request.method == "POST":
+        adventure_form = AdventureForm(request.POST, instance=adventure)
+
+        if adventure_form.is_valid():
+            adventure_form.save()
+            return redirect("/adventures/" + str(adventure.id) + "/")
+
+    else:
+        adventure_form = AdventureForm(instance=adventure)
+
+    return render(request, "app1/edit_adventure.html", {
+        "adventure_form": adventure_form,
+        "adventure": adventure
+    })

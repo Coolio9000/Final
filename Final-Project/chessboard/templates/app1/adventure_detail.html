@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    {% include "bootstrap.html" %}
+    <title>{{ adventure.name }}</title>
+</head>
+<body>
+
+    {% include "navigation.html" %}
+
+    <div class="container mt-4">
+
+        <div class="jumbotron">
+            <h1>{{ adventure.name }}</h1>
+
+            <p>
+                <strong>Destination:</strong> {{ adventure.destination }}
+            </p>
+
+            <p>
+                <strong>Date:</strong> {{ adventure.date }}
+            </p>
+
+            <p>
+                <strong>Activity:</strong> {{ adventure.activity_type }}
+            </p>
+
+            <p>
+                <strong>Planned Duration:</strong> {{ adventure.planned_duration }}
+            </p>
+
+            <p>
+                <strong>Description:</strong>
+                {{ adventure.description|default:"No description provided." }}
+            </p>
+
+            <a href="/" class="btn btn-secondary">Back to Dashboard</a>
+            <a href="/adventures/{{ adventure.id }}/edit/"class="btn btn-primary">Edit Adventure</a>
+        </div>
+
+    </div>
+
+</body>
+</html>
