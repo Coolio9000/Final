@@ -3,6 +3,8 @@ from django import forms
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate
 
+from .models import Adventure
+
 
 
 class JoinForm(forms.ModelForm):
@@ -20,3 +22,28 @@ class JoinForm(forms.ModelForm):
 class LoginForm(forms.Form):
     username = forms.CharField()
     password = forms.CharField(widget=forms.PasswordInput())
+
+
+class AdventureForm(forms.ModelForm):
+
+    class Meta:
+        model = Adventure
+        fields = (
+            "name",
+            "destination",
+            "date",
+            "activity_type",
+            "planned_duration",
+            "description",
+            "is_public"
+        )
+
+        widgets = {
+            "date": forms.DateInput(attrs={
+                "type": "date"
+            }),
+            "description": forms.Textarea(attrs={
+                "rows": 4
+            })
+        }
+

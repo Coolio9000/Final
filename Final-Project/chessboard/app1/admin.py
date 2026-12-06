@@ -1,5 +1,7 @@
-from django.contrib import admin
-from app1.models import Chessboard
 
-# Register your models here.
-admin.site.register(Chessboard)
+from django.contrib import admin
+from .models import Adventure, PackingItem, AdventureLog
+
+admin.site.register(Adventure)
+admin.site.register(PackingItem)
+admin.site.register(AdventureLog)
