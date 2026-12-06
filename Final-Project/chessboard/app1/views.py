@@ -7,7 +7,7 @@ from django.views.decorators.cache import never_cache
 
 from .models import Adventure
 
-from .forms import JoinForm, LoginForm
+from .forms import JoinForm, LoginForm, AdventureForm
 
 
 
@@ -28,6 +28,26 @@ def home(request):
         "completed_adventures": completed_adventures
     })
 
+
+@login_required(login_url="/login/")
+def create_adventure(request):
+    if request.method == "POST":
+        adventure_form = AdventureForm(request.POST)
+
+        if adventure_form.is_valid():
+            adventure = adventure_form.save(commit=False)
+
+            adventure.user = request.user
+            adventure.save()
+
+            return redirect("/")
+
+    else:
+        adventure_form = AdventureForm()
+
+    return render(request, "app1/create_adventure.html", {
+        "adventure_form": adventure_form
+    })
 
 
 def history(request):

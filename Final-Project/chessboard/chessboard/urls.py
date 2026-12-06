@@ -28,4 +28,5 @@ urlpatterns = [
     path("login/", views.user_login, name="login"),
     path("join/", views.join, name="join"),
     path("logout/", views.user_logout, name="logout"),
+    path("adventures/create/", views.create_adventure, name="create_adventure"),
 ]
