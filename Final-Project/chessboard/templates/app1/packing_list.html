@@ -69,9 +69,20 @@
                             {% endif %}
                         </div>
 
-                        <span id="item-status-{{ item.id }}"class="badge {% if item.is_packed %}badge-success{% else %}badge-secondary{% endif %}">
+                        <div class="d-flex align-items-center">
+
+                        <span id="item-status-{{ item.id }}" class="badge {% if item.is_packed %}badge-success{% else %}badge-secondary{% endif %} mr-2">
                             {% if item.is_packed %}Packed{% else %}Not Packed{% endif %}
                         </span>
+
+                        <form method="POST" action="{% url 'delete_packing_item' adventure.id item.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-danger btn-sm">
+                                Delete
+                            </button>
+                        </form>
+
+                    </div>
 
                     </li>
                 {% endfor %}
@@ -83,7 +94,7 @@
 
         <br>
 
-        <a href="/adventures/{{ adventure.id }}/"class="btn btn-secondary">Back to Adventure</a>
+        <a href="/adventures/{{ adventure.id }}/" class="btn btn-secondary">Back to Adventure</a>
 
     </div>
     

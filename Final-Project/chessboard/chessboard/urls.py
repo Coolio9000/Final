@@ -34,4 +34,5 @@ urlpatterns = [
     path("adventures/<int:adventure_id>/delete/", views.delete_adventure, name="delete_adventure"),
     path("adventures/<int:adventure_id>/packing/", views.packing_list, name="packing_list"),
     path("adventures/<int:adventure_id>/packing/<int:item_id>/toggle/", views.toggle_packed, name="toggle_packed"),
+    path("adventures/<int:adventure_id>/packing/<int:item_id>/delete/", views.delete_packing_item, name="delete_packing_item"),
 ]

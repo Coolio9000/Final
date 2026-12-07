@@ -222,3 +222,21 @@ def toggle_packed(request, adventure_id, item_id):
     return JsonResponse({
         "is_packed": item.is_packed
     })
+
+@login_required
+def delete_packing_item(request, adventure_id, item_id):
+
+    if request.method == "POST":
+        adventure = Adventure.objects.get(
+            id=adventure_id,
+            user=request.user
+        )
+
+        item = PackingItem.objects.get(
+            id=item_id,
+            adventure=adventure
+        )
+
+        item.delete()
+
+    return redirect("packing_list", adventure_id=adventure_id)
