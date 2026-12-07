@@ -1,0 +1,43 @@
+{% include "bootstrap.html" %}
+{% include "navigation.html" %}
+
+<div class="container mt-4">
+
+    <h1>{{ adventure.name }}</h1>
+
+    <p class="text-muted">
+        Shared by {{ adventure.user.username }}
+    </p>
+
+    <hr>
+
+    <p>
+        <strong>Destination:</strong>
+        {{ adventure.destination }}
+    </p>
+
+    <p>
+        <strong>Date:</strong>
+        {{ adventure.date }}
+    </p>
+
+    <p>
+        <strong>Activity:</strong>
+        {{ adventure.activity_type }}
+    </p>
+
+    <p>
+        <strong>Planned Duration:</strong>
+        {{ adventure.planned_duration|default:"Not specified" }}
+    </p>
+
+    <p>
+        <strong>Description:</strong>
+        {{ adventure.description|default:"No description provided." }}
+    </p>
+
+    <a href="{% url 'explore' %}" class="btn btn-secondary">
+        Back to Explore
+    </a>
+
+</div>

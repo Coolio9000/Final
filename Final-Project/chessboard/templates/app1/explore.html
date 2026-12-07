@@ -18,7 +18,9 @@
                         <div class="card-body">
 
                             <h5 class="card-title">
-                                {{ adventure.name }}
+                                <a href="{% url 'public_adventure_detail' adventure.id %}">
+                                    {{ adventure.name }}
+                                </a>
                             </h5>
 
                             <p class="card-text">

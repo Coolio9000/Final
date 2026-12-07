@@ -266,3 +266,15 @@ def complete_adventure(request, adventure_id):
         )
 
     return redirect("adventure_detail", adventure_id=adventure_id)
+
+def public_adventure_detail(request, adventure_id):
+
+    adventure = Adventure.objects.get(
+        id=adventure_id,
+        is_public=True,
+        is_completed=True
+    )
+
+    return render(request, "app1/public_adventure_detail.html", {
+        "adventure": adventure
+    })
