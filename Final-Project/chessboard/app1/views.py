@@ -4,8 +4,9 @@ from django.contrib.auth import authenticate, login, logout
 from django.http import HttpResponse
 from django.contrib.auth.decorators import login_required
 from django.views.decorators.cache import never_cache
+from django.http import JsonResponse
 
-from .models import Adventure
+from .models import Adventure, PackingItem
 
 from .forms import JoinForm, LoginForm, AdventureForm
 
@@ -167,4 +168,57 @@ def delete_adventure(request, adventure_id):
 
     return render(request, "app1/delete_adventure.html", {
         "adventure": adventure
+    })
+
+
+@login_required(login_url="/login/")
+def packing_list(request, adventure_id):
+    adventure = Adventure.objects.get(
+        id=adventure_id,
+        user=request.user
+    )
+
+    if request.method == "POST":
+        name = request.POST.get("name")
+        quantity = request.POST.get("quantity")
+        category = request.POST.get("category")
+
+        if name and quantity:
+            PackingItem.objects.create(
+                adventure=adventure,
+                name=name,
+                quantity=quantity,
+                category=category
+            )
+
+        return redirect("/adventures/" + str(adventure.id) + "/packing/")
+
+    packing_items = adventure.packing_items.all()
+
+    return render(request, "app1/packing_list.html", {
+        "adventure": adventure,
+        "packing_items": packing_items
+    })
+
+
+@login_required(login_url="/login/")
+def toggle_packed(request, adventure_id, item_id):
+    if request.method != "POST":
+        return JsonResponse({"error": "Invalid request"}, status=405)
+
+    adventure = Adventure.objects.get(
+        id=adventure_id,
+        user=request.user
+    )
+
+    item = PackingItem.objects.get(
+        id=item_id,
+        adventure=adventure
+    )
+
+    item.is_packed = not item.is_packed
+    item.save()
+
+    return JsonResponse({
+        "is_packed": item.is_packed
     })
