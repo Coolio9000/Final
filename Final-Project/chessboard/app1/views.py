@@ -117,7 +117,15 @@ def user_logout(request):
 
 
 def explore(request):
-    return render(request, "app1/about.html")
+
+    public_adventures = Adventure.objects.filter(
+        is_public=True,
+        is_completed=True
+    ).order_by("-date")
+
+    return render(request, "app1/explore.html", {
+        "public_adventures": public_adventures
+    })
 
 
 @login_required(login_url="/login/")
