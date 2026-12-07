@@ -1,0 +1,43 @@
+{% include "bootstrap.html" %}
+{% include "navigation.html" %}
+
+<div class="container mt-4">
+
+    <h1>Adventure Log</h1>
+
+    <h4>{{ adventure.name }}</h4>
+
+    <p class="text-muted">
+        Record your experience and what you learned.
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label>Actual Duration</label>
+            {{ log_form.actual_duration }}
+        </div>
+
+        <div class="form-group">
+            <label>Notes</label>
+            {{ log_form.notes }}
+        </div>
+
+        <div class="form-group">
+            <label>Lessons Learned</label>
+            {{ log_form.lessons_learned }}
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Save Adventure Log
+        </button>
+
+        <a href="{% url 'adventure_detail' adventure.id %}"
+           class="btn btn-secondary">
+            Cancel
+        </a>
+
+    </form>
+
+</div>

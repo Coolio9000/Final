@@ -49,6 +49,10 @@
             {% else %}
                 <span class="badge badge-success">Completed</span>
             {% endif %}
+
+            {% if adventure.is_completed %}
+                <a href="{% url 'adventure_log' adventure.id %}" class="btn btn-info">Adventure Log</a>
+            {% endif %}
         </div>
 
     </div>

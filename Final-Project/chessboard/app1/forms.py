@@ -3,7 +3,7 @@ from django import forms
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate
 
-from .models import Adventure
+from .models import Adventure, AdventureLog
 
 
 
@@ -47,3 +47,21 @@ class AdventureForm(forms.ModelForm):
             })
         }
 
+class AdventureLogForm(forms.ModelForm):
+
+    class Meta:
+        model = AdventureLog
+        fields = (
+            "actual_duration",
+            "notes",
+            "lessons_learned"
+        )
+
+        widgets = {
+            "notes": forms.Textarea(attrs={
+                "rows": 4
+            }),
+            "lessons_learned": forms.Textarea(attrs={
+                "rows": 4
+            })
+        }

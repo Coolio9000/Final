@@ -8,7 +8,7 @@ from django.http import JsonResponse
 
 from .models import Adventure, PackingItem, AdventureLog
 
-from .forms import JoinForm, LoginForm, AdventureForm
+from .forms import JoinForm, LoginForm, AdventureForm, AdventureLogForm
 
 
 
@@ -277,4 +277,32 @@ def public_adventure_detail(request, adventure_id):
 
     return render(request, "app1/public_adventure_detail.html", {
         "adventure": adventure
+    })
+
+@login_required
+def adventure_log(request, adventure_id):
+
+    adventure = Adventure.objects.get(
+        id=adventure_id,
+        user=request.user,
+        is_completed=True
+    )
+
+    log, created = AdventureLog.objects.get_or_create(
+        adventure=adventure
+    )
+
+    if request.method == "POST":
+        log_form = AdventureLogForm(request.POST, instance=log)
+
+        if log_form.is_valid():
+            log_form.save()
+            return redirect("adventure_detail", adventure_id=adventure_id)
+
+    else:
+        log_form = AdventureLogForm(instance=log)
+
+    return render(request, "app1/adventure_log.html", {
+        "adventure": adventure,
+        "log_form": log_form
     })
