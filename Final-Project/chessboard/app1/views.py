@@ -6,7 +6,7 @@ from django.contrib.auth.decorators import login_required
 from django.views.decorators.cache import never_cache
 from django.http import JsonResponse
 
-from .models import Adventure, PackingItem
+from .models import Adventure, PackingItem, AdventureLog
 
 from .forms import JoinForm, LoginForm, AdventureForm
 
@@ -240,3 +240,21 @@ def delete_packing_item(request, adventure_id, item_id):
         item.delete()
 
     return redirect("packing_list", adventure_id=adventure_id)
+
+@login_required
+def complete_adventure(request, adventure_id):
+
+    if request.method == "POST":
+        adventure = Adventure.objects.get(
+            id=adventure_id,
+            user=request.user
+        )
+
+        adventure.is_completed = True
+        adventure.save()
+
+        AdventureLog.objects.get_or_create(
+            adventure=adventure
+        )
+
+    return redirect("adventure_detail", adventure_id=adventure_id)
