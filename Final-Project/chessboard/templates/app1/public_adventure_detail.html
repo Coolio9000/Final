@@ -36,6 +36,43 @@
         {{ adventure.description|default:"No description provided." }}
     </p>
 
+    <hr>
+
+    <h3>Adventure Log</h3>
+
+    {% if adventure_log %}
+
+        <p>
+            <strong>Actual Duration:</strong>
+            {{ adventure_log.actual_duration|default:"Not specified" }}
+        </p>
+
+        <p>
+            <strong>Notes:</strong>
+        </p>
+
+        <p>
+            {{ adventure_log.notes|default:"No notes provided."|linebreaks }}
+        </p>
+
+        <p>
+            <strong>Lessons Learned:</strong>
+        </p>
+
+        <p>
+            {{ adventure_log.lessons_learned|default:"No lessons recorded."|linebreaks }}
+        </p>
+
+        <p class="text-muted">
+            Completed on: {{ adventure_log.completed_at|date:"F j, Y" }}
+        </p>
+
+    {% else %}
+
+        <p>No adventure log has been created.</p>
+
+    {% endif %}
+
     <a href="{% url 'explore' %}" class="btn btn-secondary">
         Back to Explore
     </a>

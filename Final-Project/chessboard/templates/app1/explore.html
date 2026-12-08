@@ -8,6 +8,26 @@
         Discover adventures shared by other users.
     </p>
 
+    <form method="GET" action="{% url 'explore' %}" class="mb-4">
+
+        <div class="input-group">
+
+            <input type="text"
+                name="destination"
+                class="form-control"
+                placeholder="Search by destination..."
+                value="{{ search_query }}">
+
+            <div class="input-group-append">
+                <button type="submit" class="btn btn-primary">
+                    Search
+                </button>
+            </div>
+
+        </div>
+
+    </form>
+
     {% if public_adventures %}
         <div class="row">
 
@@ -57,7 +77,7 @@
         </div>
 
     {% else %}
-        <p>No public adventures have been shared yet.</p>
+        <p>No public completed adventures found for that destination.</p>
     {% endif %}
 
 </div>

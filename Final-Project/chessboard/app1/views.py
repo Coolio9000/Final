@@ -118,13 +118,23 @@ def user_logout(request):
 
 def explore(request):
 
+    search_query = request.GET.get("destination", "")
+
     public_adventures = Adventure.objects.filter(
         is_public=True,
         is_completed=True
-    ).order_by("-date")
+    )
+
+    if search_query:
+        public_adventures = public_adventures.filter(
+            destination__icontains=search_query
+        )
+
+    public_adventures = public_adventures.order_by("-date")
 
     return render(request, "app1/explore.html", {
-        "public_adventures": public_adventures
+        "public_adventures": public_adventures,
+        "search_query": search_query
     })
 
 
@@ -275,8 +285,13 @@ def public_adventure_detail(request, adventure_id):
         is_completed=True
     )
 
+    adventure_log = AdventureLog.objects.filter(
+        adventure=adventure
+    ).first()
+
     return render(request, "app1/public_adventure_detail.html", {
-        "adventure": adventure
+        "adventure": adventure,
+        "adventure_log": adventure_log
     })
 
 @login_required

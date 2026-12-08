@@ -35,9 +35,9 @@
             </p>
 
             <a href="/" class="btn btn-secondary">Back to Dashboard</a>
-            <a href="/adventures/{{ adventure.id }}/edit/"class="btn btn-primary">Edit Adventure</a>
-            <a href="/adventures/{{ adventure.id }}/delete/"class="btn btn-danger">Delete Adventure</a>
-            <a href="/adventures/{{ adventure.id }}/packing/"class="btn btn-info">Packing List</a>
+            <a href="/adventures/{{ adventure.id }}/edit/" class="btn btn-primary">Edit Adventure</a>
+            <a href="/adventures/{{ adventure.id }}/delete/" class="btn btn-danger">Delete Adventure</a>
+            <a href="/adventures/{{ adventure.id }}/packing/" class="btn btn-info">Packing List</a>
 
             {% if not adventure.is_completed %}
                 <form method="POST" action="{% url 'complete_adventure' adventure.id %}" class="d-inline">
