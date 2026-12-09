@@ -137,4 +137,10 @@ STATICFILES_DIRS = [ STATIC_DIR ]
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.filebased.FileBasedCache",
+        "LOCATION": BASE_DIR / "weather_cache",
+        "TIMEOUT": 60 * 30,
+    }
+}

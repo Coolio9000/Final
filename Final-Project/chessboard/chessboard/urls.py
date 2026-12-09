@@ -22,7 +22,6 @@ from app1 import views
 urlpatterns = [
     path("admin/", admin.site.urls),
     path('', views.home, name='home'),
-    path('history/', views.history, name='history'),
     path('rules/', views.rules, name='rules'),
     path('about/', views.about, name='about'),
     path("login/", views.user_login, name="login"),
@@ -39,4 +38,5 @@ urlpatterns = [
     path("explore/", views.explore, name="explore"),
     path("explore/<int:adventure_id>/", views.public_adventure_detail, name="public_adventure_detail"),
     path("adventures/<int:adventure_id>/log/", views.adventure_log, name="adventure_log"),
+    path("adventures/<int:adventure_id>/packing/<int:item_id>/edit/", views.edit_packing_item, name="edit_packing_item"),
 ]
