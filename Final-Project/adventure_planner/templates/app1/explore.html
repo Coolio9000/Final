@@ -1,0 +1,83 @@
+{% include "bootstrap.html" %}
+{% include "navigation.html" %}
+
+<div class="container mt-4">
+
+    <h1>Explore Adventures</h1>
+    <p class="text-muted">
+        Discover adventures shared by other users.
+    </p>
+
+    <form method="GET" action="{% url 'explore' %}" class="mb-4">
+
+        <div class="input-group">
+
+            <input type="text"
+                name="destination"
+                class="form-control"
+                placeholder="Search by destination..."
+                value="{{ search_query }}">
+
+            <div class="input-group-append">
+                <button type="submit" class="btn btn-primary">
+                    Search
+                </button>
+            </div>
+
+        </div>
+
+    </form>
+
+    {% if public_adventures %}
+        <div class="row">
+
+            {% for adventure in public_adventures %}
+                <div class="col-md-6 mb-3">
+
+                    <div class="card">
+                        <div class="card-body">
+
+                            <h5 class="card-title">
+                                <a href="{% url 'public_adventure_detail' adventure.id %}">
+                                    {{ adventure.name }}
+                                </a>
+                            </h5>
+
+                            <p class="card-text">
+                                <strong>Destination:</strong>
+                                {{ adventure.destination }}
+                            </p>
+
+                            <p class="card-text">
+                                <strong>Date:</strong>
+                                {{ adventure.date }}
+                            </p>
+
+                            <p class="card-text">
+                                <strong>Activity:</strong>
+                                {{ adventure.activity_type }}
+                            </p>
+
+                            {% if adventure.description %}
+                                <p class="card-text">
+                                    {{ adventure.description }}
+                                </p>
+                            {% endif %}
+
+                            <p class="text-muted">
+                                Shared by {{ adventure.user.username }}
+                            </p>
+
+                        </div>
+                    </div>
+
+                </div>
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+        <p>No public completed adventures found for that destination.</p>
+    {% endif %}
+
+</div>

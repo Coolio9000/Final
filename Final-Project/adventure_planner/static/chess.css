@@ -1,0 +1,57 @@
+body {
+    padding: 40px;
+}
+
+table {
+    margin: auto;
+    border: 1px solid black;
+}
+
+td {
+    background: tan;
+    width: 60px;
+    height: 60px;
+    border: 1px solid black;
+    font-size: 60px;
+    text-align: center;
+    font-family: monospace;
+}
+
+th {
+    background: tan;
+    width: 20px;
+    height: 20px;
+    border: 1px solid black;
+    font-size: 20px;
+    text-align: center;
+}
+
+/* Dark squares in odd rows */
+tr:nth-child(odd) > td:nth-child(odd) {
+    background: chocolate;
+}
+
+/* Dark squares in even rows */
+tr:nth-child(even) > td:nth-child(even) {
+    background: chocolate;
+}
+
+img {
+    width: 250px;
+    height: auto;
+}
+
+.move_form {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.move_form input {
+    width: 80px;
+    margin-right: 10px;
+    margin-bottom: 10px;
+}
+
+.move_form label {
+    margin-right: 5px;
+}

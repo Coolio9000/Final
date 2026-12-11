@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    {% include "bootstrap.html" %}
+    {% load static %}
+    <title>Adventure Planner</title>
+</head>
+<body>
+
+    {% include "navigation.html" %}
+
+    <div class="container mt-4">
+
+        <div class="jumbotron">
+            <h1>Adventure Planner</h1>
+            <p class="lead">
+                Plan your next adventure, organize your gear,
+                and keep track of your experiences.
+            </p>
+
+            <a href="/adventures/create/" class="btn btn-primary">
+                Plan an Adventure
+            </a>
+        </div>
+
+        
+<h2>Upcoming Adventures</h2>
+
+{% if upcoming_adventures %}
+    <div class="row">
+        {% for adventure in upcoming_adventures %}
+            <div class="col-md-6 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <a href="/adventures/{{ adventure.id }}/">
+                                {{ adventure.name }}
+                            </a>
+                        </h5>
+                        <p class="card-text">
+                            <strong>Destination:</strong> {{ adventure.destination }}<br>
+                            <strong>Date:</strong> {{ adventure.date }}<br>
+                            <strong>Activity:</strong> {{ adventure.activity_type }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>You don't have any upcoming adventures yet.</p>
+{% endif %}
+
+<hr>
+
+<h2>Completed Adventures</h2>
+
+{% if completed_adventures %}
+    <div class="row">
+        {% for adventure in completed_adventures %}
+            <div class="col-md-6 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <a href="/adventures/{{ adventure.id }}/">
+                                {{ adventure.name }}
+                            </a>
+                        </h5>
+                        <p class="card-text">
+                            <strong>Destination:</strong> {{ adventure.destination }}<br>
+                            <strong>Date:</strong> {{ adventure.date }}<br>
+                            <strong>Activity:</strong> {{ adventure.activity_type }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <p>You haven't completed any adventures yet.</p>
+{% endif %}
+
+
+    </div>
+
+</body>
+</html>
